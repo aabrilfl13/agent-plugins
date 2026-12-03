@@ -18,6 +18,9 @@ plugins/<plugin>/
 Plugins:
 
 - `common`: skills y hooks comunes a todos los proyectos.
+  - `plan-writer`: planes y tareas en Notion (Milestone > Epic > Task). Los datos de
+    cada proyecto (prefijo de tareas, bases de Notion) van en `.plan-writer.md`
+    en la raíz del repo del proyecto. Si no existe, la skill lo prepara contigo.
 
 ## Instalar
 
