@@ -5,9 +5,9 @@
   "owner": { "name": "aabrilfl13" },
   "plugins": [
     {
-      "name": "common",
-      "description": "Skills and hooks shared by every project.",
-      "source": "./plugins/common",
+      "name": "project-management",
+      "description": "Project management: plans and tasks in Notion.",
+      "source": "./plugins/project-management",
       "category": "productivity"
     }
   ]

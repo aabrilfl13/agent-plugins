@@ -17,7 +17,7 @@ plugins/<plugin>/
 
 Plugins:
 
-- `common`: skills y hooks comunes a todos los proyectos.
+- `project-management`: gestión de proyectos (planes y tareas en Notion).
   - `plan-writer`: planes y tareas en Notion (Milestone > Epic > Task). Los datos de
     cada proyecto (prefijo de tareas, bases de Notion) van en `.plan-writer.md`
     en la raíz del repo del proyecto. Si no existe, la skill lo prepara contigo.
@@ -28,7 +28,7 @@ Plugins:
 
 ```
 /plugin marketplace add aabrilfl13/agent-plugins
-/plugin install common@agent-plugins
+/plugin install project-management@agent-plugins
 ```
 
 **Claude Code en la nube / móvil**: cada sesión arranca limpia. Añade esto al
@@ -39,7 +39,7 @@ Plugins:
   "extraKnownMarketplaces": {
     "agent-plugins": { "source": { "source": "github", "repo": "aabrilfl13/agent-plugins" } }
   },
-  "enabledPlugins": { "common@agent-plugins": true }
+  "enabledPlugins": { "project-management@agent-plugins": true }
 }
 ```
 
@@ -47,7 +47,7 @@ Plugins:
 
 ```bash
 codex plugin marketplace add aabrilfl13/agent-plugins
-codex plugin add common@agent-plugins
+codex plugin add project-management@agent-plugins
 ```
 
 Si el plugin trae hooks, en Codex abre `/hooks` y márcalos como de confianza.
@@ -62,7 +62,7 @@ o clave SSH).
 
 ## Añadir algo
 
-- **Skill nueva**: `plugins/common/skills/<nombre>/SKILL.md`:
+- **Skill nueva**: `plugins/<plugin>/skills/<nombre>/SKILL.md`:
 
   ```markdown
   ---
@@ -75,7 +75,7 @@ o clave SSH).
 
 - **Hook**: `plugins/<plugin>/hooks/hooks.json`. En Codex declara además
   `"hooks": "./hooks/hooks.json"` en `.codex-plugin/plugin.json`.
-- **Plugin nuevo**: copia `plugins/common`, cámbiale el nombre y añádelo a los
+- **Plugin nuevo**: copia `plugins/project-management`, cámbiale el nombre y añádelo a los
   dos `marketplace.json`.
 - Sube `version` en los dos `plugin.json` en cada cambio, para que las
   instalaciones detecten la actualización.

@@ -1,0 +1,14 @@
+{
+  "name": "project-management",
+  "version": "0.3.0",
+  "description": "Project management: plans and tasks in Notion.",
+  "author": {
+    "name": "aabrilfl13"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Project management",
+    "shortDescription": "Project management: plans and tasks in Notion.",
+    "category": "Productivity"
+  }
+}
