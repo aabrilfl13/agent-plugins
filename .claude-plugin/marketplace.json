@@ -17,6 +17,12 @@
       "description": "Caveman mode on at session start, plus the caveman skills.",
       "source": "./plugins/caveman",
       "category": "productivity"
+    },
+    {
+      "name": "ponytail",
+      "description": "Ponytail mode (smallest complete change) on at session start, plus the ponytail skills.",
+      "source": "./plugins/ponytail",
+      "category": "productivity"
     }
   ]
 }

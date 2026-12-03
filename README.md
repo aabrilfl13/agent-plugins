@@ -26,6 +26,11 @@ Plugins:
   skills `caveman`, `ultracave`, `megacave`, `caveman-commit` y `caveman-review`.
   Recortado de [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman)
   (Apache-2.0): sin estadísticas, cloud ni statusline.
+- `ponytail`: modo ponytail (el cambio más pequeño que resuelve la tarea entera) activo
+  al arrancar, en los subagentes y con un recordatorio en cada mensaje; y las skills
+  `ponytail`, `ponytail-review`, `ponytail-audit` y `ponytail-debt`. Recortado de
+  [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (MIT): sin
+  benchmark, statusline, tablero ni mapa del código.
 
 ## Instalar
 
@@ -87,9 +92,9 @@ o clave SSH).
 
 Comprobar antes de subir: `claude plugin validate .`
 
-## Actualizaciones de caveman
+## Actualizaciones de caveman y ponytail
 
-`.github/workflows/sync-caveman.yml` copia cada mes (día 1) las skills de caveman,
-`LICENSE` y `NOTICE` desde `JuliusBrussee/caveman` y, si han cambiado, abre un PR.
-Revísalo antes de fusionarlo. Se puede lanzar a mano en GitHub → Actions → "Sync
-caveman skills" → Run workflow. Los hooks son nuestros y no se tocan.
+`.github/workflows/sync-upstream.yml` copia cada mes (día 1) las skills y licencias que
+usamos de `JuliusBrussee/caveman` y `DietrichGebert/ponytail` y, si han cambiado, abre un
+PR. Revísalo antes de fusionarlo. Se puede lanzar a mano en GitHub → Actions → "Sync
+upstream skills" → Run workflow. Los hooks son nuestros y no se tocan.

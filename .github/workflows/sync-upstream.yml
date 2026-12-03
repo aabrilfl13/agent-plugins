@@ -1,0 +1,58 @@
+# Monthly: copy the upstream skills we use (caveman, ponytail) and open a PR if they changed.
+# Only the files listed below are synced; our hooks (plugins/*/hooks/) are ours and never touched.
+name: Sync upstream skills
+
+on:
+  schedule:
+    - cron: "17 6 1 * *" # 1st of each month, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download upstream files
+        run: |
+          set -euo pipefail
+          # plugin  upstream repo  files (paths in the upstream repo, copied to the same path in the plugin)
+          sync() {
+            plugin=$1; repo=$2; shift 2
+            for f in "$@"; do
+              curl -fsSL "https://raw.githubusercontent.com/$repo/main/$f" -o "plugins/$plugin/$f"
+            done
+          }
+          sync caveman JuliusBrussee/caveman LICENSE NOTICE \
+            skills/caveman/SKILL.md skills/ultracave/SKILL.md skills/megacave/SKILL.md \
+            skills/caveman-commit/SKILL.md skills/caveman-review/SKILL.md
+          sync ponytail DietrichGebert/ponytail LICENSE \
+            skills/ponytail/SKILL.md skills/ponytail-review/SKILL.md \
+            skills/ponytail-audit/SKILL.md skills/ponytail-debt/SKILL.md
+
+      - name: Open a PR if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then echo "No changes."; exit 0; fi
+          # Bump the patch version of each changed plugin so installed copies see the update.
+          for plugin in $(git diff --name-only | cut -d/ -f2 | sort -u); do
+            for f in plugins/$plugin/.claude-plugin/plugin.json plugins/$plugin/.codex-plugin/plugin.json; do
+              jq '.version |= (split(".") | .[2] = ((.[2] | tonumber) + 1 | tostring) | join("."))' "$f" > "$f.tmp"
+              mv "$f.tmp" "$f"
+            done
+          done
+          branch="sync/upstream-$(date -u +%Y-%m)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git commit -am "Sync upstream skills (caveman, ponytail)"
+          git push -f origin "$branch"
+          gh pr view "$branch" >/dev/null 2>&1 || gh pr create --base main --head "$branch" \
+            --title "Sync upstream skills ($(date -u +%Y-%m))" \
+            --body "Monthly copy of the skills and licenses we use from https://github.com/JuliusBrussee/caveman and https://github.com/DietrichGebert/ponytail (main). Review the diff before merging: it changes how every session works."
