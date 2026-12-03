@@ -1,0 +1,6 @@
+{
+  "name": "caveman",
+  "version": "0.1.0",
+  "description": "Caveman mode on at session start, in subagents and as a per-turn reminder, plus the caveman skills. Trimmed from JuliusBrussee/caveman (Apache-2.0).",
+  "author": { "name": "aabrilfl13" }
+}

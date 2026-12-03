@@ -1,0 +1,50 @@
+# Monthly: copy the caveman skills we use from JuliusBrussee/caveman and open a PR if they changed.
+# Only the files listed below are synced; our hooks (plugins/caveman/hooks/) are ours and never touched.
+name: Sync caveman skills
+
+on:
+  schedule:
+    - cron: "17 6 1 * *" # 1st of each month, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download upstream files
+        run: |
+          set -euo pipefail
+          base=https://raw.githubusercontent.com/JuliusBrussee/caveman/main
+          dest=plugins/caveman
+          for s in caveman ultracave megacave caveman-commit caveman-review; do
+            curl -fsSL "$base/skills/$s/SKILL.md" -o "$dest/skills/$s/SKILL.md"
+          done
+          curl -fsSL "$base/LICENSE" -o "$dest/LICENSE"
+          curl -fsSL "$base/NOTICE" -o "$dest/NOTICE"
+
+      - name: Open a PR if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then echo "No changes."; exit 0; fi
+          # Bump the patch version so installed copies see the update.
+          for f in plugins/caveman/.claude-plugin/plugin.json plugins/caveman/.codex-plugin/plugin.json; do
+            jq '.version |= (split(".") | .[2] = ((.[2] | tonumber) + 1 | tostring) | join("."))' "$f" > "$f.tmp"
+            mv "$f.tmp" "$f"
+          done
+          branch="sync/caveman-$(date -u +%Y-%m)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git commit -am "Sync caveman skills from JuliusBrussee/caveman"
+          git push -f origin "$branch"
+          gh pr view "$branch" >/dev/null 2>&1 || gh pr create --base main --head "$branch" \
+            --title "Sync caveman skills ($(date -u +%Y-%m))" \
+            --body "Monthly copy of the caveman skills, LICENSE and NOTICE from https://github.com/JuliusBrussee/caveman (main). Review the diff before merging: it changes how every session talks."

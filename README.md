@@ -21,6 +21,11 @@ Plugins:
   - `plan-writer`: planes y tareas en Notion (Milestone > Epic > Task). Los datos de
     cada proyecto (prefijo de tareas, bases de Notion) van en `.plan-writer.md`
     en la raíz del repo del proyecto. Si no existe, la skill lo prepara contigo.
+- `caveman`: modo caveman (respuestas cortas, sin relleno) activo al arrancar, en los
+  subagentes y con un recordatorio en cada mensaje; y las
+  skills `caveman`, `ultracave`, `megacave`, `caveman-commit` y `caveman-review`.
+  Recortado de [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman)
+  (Apache-2.0): sin estadísticas, cloud ni statusline.
 
 ## Instalar
 
@@ -81,3 +86,10 @@ o clave SSH).
   instalaciones detecten la actualización.
 
 Comprobar antes de subir: `claude plugin validate .`
+
+## Actualizaciones de caveman
+
+`.github/workflows/sync-caveman.yml` copia cada mes (día 1) las skills de caveman,
+`LICENSE` y `NOTICE` desde `JuliusBrussee/caveman` y, si han cambiado, abre un PR.
+Revísalo antes de fusionarlo. Se puede lanzar a mano en GitHub → Actions → "Sync
+caveman skills" → Run workflow. Los hooks son nuestros y no se tocan.

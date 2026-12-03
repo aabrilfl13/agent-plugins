@@ -2,12 +2,20 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "agent-plugins",
   "description": "Shared plugins (skills, hooks, commands) for all projects.",
-  "owner": { "name": "aabrilfl13" },
+  "owner": {
+    "name": "aabrilfl13"
+  },
   "plugins": [
     {
       "name": "project-management",
       "description": "Project management: plans and tasks in Notion.",
       "source": "./plugins/project-management",
+      "category": "productivity"
+    },
+    {
+      "name": "caveman",
+      "description": "Caveman mode on at session start, plus the caveman skills.",
+      "source": "./plugins/caveman",
       "category": "productivity"
     }
   ]
