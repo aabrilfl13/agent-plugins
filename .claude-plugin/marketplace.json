@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "agent-plugins",
+  "description": "Shared plugins (skills, hooks, commands) for all projects.",
+  "owner": { "name": "aabrilfl13" },
+  "plugins": [
+    {
+      "name": "common",
+      "description": "Skills and hooks shared by every project.",
+      "source": "./plugins/common",
+      "category": "productivity"
+    }
+  ]
+}

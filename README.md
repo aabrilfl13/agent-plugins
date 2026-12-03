@@ -1,1 +1,80 @@
 # agent-plugins
+
+Marketplace privado de plugins compartidos para todos los proyectos.
+Funciona en **Claude Code** y en **OpenAI Codex** con los mismos archivos.
+
+## Estructura
+
+```
+.claude-plugin/marketplace.json    # lista de plugins para Claude Code
+.agents/plugins/marketplace.json   # lista de plugins para Codex
+plugins/<plugin>/
+  .claude-plugin/plugin.json       # ficha del plugin para Claude Code
+  .codex-plugin/plugin.json        # ficha del plugin para Codex
+  skills/<skill>/SKILL.md          # skills (las leen los dos)
+  hooks/hooks.json                 # hooks (opcional, mismo formato en los dos)
+```
+
+Plugins:
+
+- `common`: skills y hooks comunes a todos los proyectos.
+
+## Instalar
+
+**Claude Code** (en el ordenador):
+
+```
+/plugin marketplace add aabrilfl13/agent-plugins
+/plugin install common@agent-plugins
+```
+
+**Claude Code en la nube / móvil**: cada sesión arranca limpia. Añade esto al
+`.claude/settings.json` del repo del proyecto y se instala solo:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "agent-plugins": { "source": { "source": "github", "repo": "aabrilfl13/agent-plugins" } }
+  },
+  "enabledPlugins": { "common@agent-plugins": true }
+}
+```
+
+**Codex**:
+
+```bash
+codex plugin marketplace add aabrilfl13/agent-plugins
+codex plugin add common@agent-plugins
+```
+
+Si el plugin trae hooks, en Codex abre `/hooks` y márcalos como de confianza.
+
+Como el repo es privado, el ordenador necesita acceso a GitHub (`gh auth login`
+o clave SSH).
+
+## Actualizar
+
+- Claude Code: `/plugin marketplace update agent-plugins`
+- Codex: `codex plugin marketplace upgrade agent-plugins`
+
+## Añadir algo
+
+- **Skill nueva**: `plugins/common/skills/<nombre>/SKILL.md`:
+
+  ```markdown
+  ---
+  name: nombre
+  description: Qué hace y cuándo usarla (el agente decide por esta línea).
+  ---
+
+  Instrucciones...
+  ```
+
+- **Hook**: `plugins/<plugin>/hooks/hooks.json`. En Codex declara además
+  `"hooks": "./hooks/hooks.json"` en `.codex-plugin/plugin.json`.
+- **Plugin nuevo**: copia `plugins/common`, cámbiale el nombre y añádelo a los
+  dos `marketplace.json`.
+- Sube `version` en los dos `plugin.json` en cada cambio, para que las
+  instalaciones detecten la actualización.
+
+Comprobar antes de subir: `claude plugin validate .`

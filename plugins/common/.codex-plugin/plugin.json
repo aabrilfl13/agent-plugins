@@ -1,0 +1,14 @@
+{
+  "name": "common",
+  "version": "0.1.0",
+  "description": "Skills and hooks shared by every project.",
+  "author": {
+    "name": "aabrilfl13"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Common",
+    "shortDescription": "Skills and hooks shared by every project.",
+    "category": "Productivity"
+  }
+}
