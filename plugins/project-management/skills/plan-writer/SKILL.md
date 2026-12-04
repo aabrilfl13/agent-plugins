@@ -1,6 +1,6 @@
 ---
 name: plan-writer
-description: Write and update a project's plans in Notion — milestones, epics, tasks, sub-tasks and their checklists of steps — with the project's task id prefix (for example KPP-NN), the PR links and the status rules. It loads the project-structure skill for the shared Notion structure and the repo's `.plan-writer.md` for the project's own ids, so nothing has to be looked up in Notion first. Use this skill whenever the user asks to plan a piece of work, write or restructure a plan, open a new milestone or epic, add or split a task, mark a step done, or record a decision — even when they only say "plan this", "add this to the plan", "write it down" or "create a milestone, epics and tasks for X", without naming any format.
+description: Write and update a project's plans in Notion — milestones, epics, tasks, sub-tasks and their checklists of steps — with the project's task id prefix (`<P>-NN`), the PR links and the status rules. It loads the project-structure skill for the shared Notion structure and the repo's `.plan-writer.md` for the project's own ids, so nothing has to be looked up in Notion first. Use this skill whenever the user asks to plan a piece of work, write or restructure a plan, open a new milestone or epic, add or split a task, mark a step done, or record a decision — even when they only say "plan this", "add this to the plan", "write it down" or "create a milestone, epics and tasks for X", without naming any format.
 ---
 
 # Writing plans in Notion
@@ -71,8 +71,8 @@ URL.
 - **Task body:** why it exists, the steps as a checklist, and a "Done when". A task is small. If the
   steps do not fit one branch and one PR, split it: into separate tasks, or into sub-tasks of it when
   they only make sense together (see `project-structure`). A sub-task's body is a task's body.
-- **Name the task for what it delivers**, as the title of a PR would: "Endpoint: POST /create-folder",
-  not "Work on folders". Set type, priority, repos, project and epic when it has one.
+- **Name the task for what it delivers**, as the title of a PR would: "Endpoint: POST /invoices",
+  not "Work on invoices". Set type, priority, repos, project and epic when it has one.
 - Start it in `Ready`, in the sprint `project-structure` says (usually the active one).
 
 ## Writing steps

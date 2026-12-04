@@ -41,4 +41,4 @@ there is none.)*
 
 ## Step markers
 
-- `(<marker>)`: <when a step gets it, e.g. it needs a service only reachable from the office>.
+- `(<marker>)`: <when a step gets it, e.g. it needs a service only reachable from a private network>.

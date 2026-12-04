@@ -1,11 +1,19 @@
 # Create a new project in Notion
 
-Builds a project with the structure in `SKILL.md`: a row in `Projects`, and under it the five
-databases. Written from Finvora (`FIN`, created 2026-12-01) and KPP, read on 2026-12-04.
+Builds a project with the structure in `SKILL.md`: a row in the workspace's projects database, and
+under it the five databases.
 
 In the statements below, `<P>` is the prefix, `<Name>` the project's name, `<repos>` the repo
-options, and `<…-ds>` the data source id of a database created in an earlier step: the UUID of the
-`collection://…` URL that `notion-create-database` returns.
+options, `<projects-ds>` the data source id of the projects database, and `<…-ds>` the data source
+id of a database created in an earlier step: the UUID of the `collection://…` URL that
+`notion-create-database` returns.
+
+## 0. Find the projects database
+
+Search Notion for the database the workspace keeps its projects in (usually titled `Projects`) and
+fetch it once for its data source id and title property. If there is none, or more than one could be
+it, ask the user. If they have none, offer to create one (`notion-create-database` with
+`database_type` `projects`) before going on.
 
 ## 1. Confirm, once
 
@@ -13,16 +21,16 @@ Show this and wait for a yes. Fill in what the user did not say with the default
 
 - **Name:** as the user wrote it.
 - **Prefix:** 2 to 10 capital letters, starting with a letter (default: the first three letters of
-  the name, `Patata` → `PAT`). Each prefix can be used by one database only in the workspace, so
-  query `Projects` first and pick another if a project already has it.
-- **Repos:** the options of `Repos` (default: one, the name in lowercase, `patata`).
+  the name). Each prefix can be used by one database only in the workspace: if creating the tasks
+  database is refused because the prefix is taken, ask for another.
+- **Repos:** the options of `Repos` (default: one, the name in lowercase).
 - **Icon:** one emoji.
 - **Plans are written in:** English (default) or Spanish.
 
 ## 2. The project page
 
-`notion-create-pages` with parent `data_source_id` `407a8e16-773f-4c43-9d83-a2f8aa569083`, properties
-`{"Name": "<Name>"}`, the icon, and `full_width` true. Keep its URL and id.
+`notion-create-pages` with parent `data_source_id` `<projects-ds>`, its title property set to
+`<Name>`, the icon, and `full_width` true. Keep its URL and id.
 
 ## 3. The databases
 
@@ -76,7 +84,7 @@ CREATE TABLE ("Task name" TITLE,
   "Repos" MULTI_SELECT('<repo>':blue),
   "Assignee" PEOPLE,
   "Due" DATE,
-  "Projects" RELATION('407a8e16-773f-4c43-9d83-a2f8aa569083', DUAL '<P> Tasks'),
+  "Projects" RELATION('<projects-ds>', DUAL '<P> Tasks'),
   "<P> Epic" RELATION('<epics-ds>', DUAL 'Tasks'),
   "Milestone" RELATION('<milestones-ds>', DUAL 'All Tasks'),
   "<P> Sprint" RELATION('<sprints-ds>', DUAL 'Tasks'),

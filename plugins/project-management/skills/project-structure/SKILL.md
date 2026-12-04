@@ -10,13 +10,13 @@ databases or open other milestones, epics or tasks to learn the structure. What 
 project only (its prefix, its database ids, its repos, where it differs from this) is in
 **`.plan-writer.md`** at the root of its repo.
 
-`<P>` below is the project's task id prefix (`KPP`, `FIN`, …). `<Name>` is the project's name.
+`<P>` below is the project's task id prefix (2 to 10 capital letters). `<Name>` is the project's name.
 
 ## The levels
 
 | Level | What it is | Database |
 | --- | --- | --- |
-| **Project** | One product or client, with its own task ids | the workspace's `Projects` database, `collection://407a8e16-773f-4c43-9d83-a2f8aa569083` |
+| **Project** | One product or client, with its own task ids | the workspace's projects database (usually titled `Projects`) |
 | **Milestone** | A delivery: what is true for the user once it lands, with a date | `<P> Milestones` |
 | **Epic** | One change, whole: goal, design, decisions, risks. Belongs to one milestone | `<P> Epics` |
 | **Task** | One slice that fits one branch and one PR. Belongs to one epic | `<P> Tasks` |
@@ -99,8 +99,8 @@ parent's URL.
 1. **`.plan-writer.md` at the root of the repo.** It has the prefix, the project page, the data
    source ids and the repos, and says where the project differs from this skill (older projects
    do). Work from it with no fetch. Where it disagrees with this skill, the file wins.
-2. **No file, or the work is for another project:** search the `Projects` database for the project
-   by name and fetch its page once: it lists its databases (`<P> Milestones`, `<P> Epics`,
+2. **No file, or the work is for another project:** search Notion for the project's page by name
+   (a row of the projects database) and fetch it once: it lists its databases (`<P> Milestones`, `<P> Epics`,
    `<P> Tasks`, `<P> Sprints`, `<P> PRs`). Use their ids, and offer to save a `.plan-writer.md` in
    the repo (shape: `references/project-config-template.md`; show it and ask first).
 3. **Go back to Notion for the structure only** when a write is refused for a name, option or id,
@@ -109,7 +109,7 @@ parent's URL.
 
 ## Create a new project
 
-When the user asks for a new project ("crea un proyecto nuevo llamado Patata"), follow
+When the user asks for a new project ("create a new project called X"), follow
 `references/new-project.md`: one confirmation, then the project page, its five databases with the
 properties above, and its `.plan-writer.md`.
 

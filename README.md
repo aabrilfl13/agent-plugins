@@ -21,7 +21,7 @@ Plugins:
   - `project-structure`: la estructura común de todos los proyectos (Proyecto > Milestone >
     Epic > Tarea > Subtarea, Sprints y PRs): bases, propiedades, opciones y qué lleva cada
     página nueva. También crea un proyecto nuevo con esa estructura ("crea un proyecto
-    nuevo llamado Patata").
+    nuevo llamado X").
   - `plan-writer`: escribe los planes (milestones, epics, tareas y sus pasos) con esa
     estructura.
   - Lo propio de cada proyecto (prefijo de tareas, ids de sus bases, repos, idioma) va en
