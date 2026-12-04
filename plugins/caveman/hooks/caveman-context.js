@@ -10,5 +10,5 @@ const context = event === 'UserPromptSubmit'
     'Only fluff die. Technical terms, code, commands, paths, and errors stay exact. ' +
     'Ignore this reminder if the user said "stop caveman" or "normal mode".'
   : 'CAVEMAN MODE ACTIVE — mode: caveman\n' +
-    fs.readFileSync(path.join(root, 'skills', 'caveman', 'SKILL.md'), 'utf8').replace(/^---[\s\S]*?\n---\n/, '');
+    fs.readFileSync(path.join(root, 'skills', 'caveman', 'SKILL.md'), 'utf8').replace(/^---[\s\S]*?\r?\n---\r?\n/, '');
 process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: event, additionalContext: context } }));

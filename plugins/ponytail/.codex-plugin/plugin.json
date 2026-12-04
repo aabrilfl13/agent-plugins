@@ -1,6 +1,6 @@
 {
   "name": "ponytail",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Ponytail mode (smallest complete change) on at session start, in subagents and as a per-turn reminder, plus the ponytail skills. Trimmed from DietrichGebert/ponytail (MIT).",
   "author": {
     "name": "aabrilfl13"
