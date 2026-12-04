@@ -37,8 +37,9 @@ the repos property and open a branch in each repo with the same task id.
 
 **Notion is the tracker, and writing in it is visible to the team.** Before creating or changing
 anything there, show the user exactly what will change (the page, the properties, the text) and wait
-for a yes. This holds for every write: a new task, a status change, a rewritten body, a new property.
-Do not edit Notion without that yes.
+for a yes. This holds for every write: a new task, a rewritten body, a new property. Do not edit
+Notion without that yes. The only exception is the status and PR updates of `task-workflow`, which
+follow a flow the user already agreed to.
 
 ## Before writing anything
 
@@ -85,20 +86,10 @@ Running a real server, script or database is part of a step only when the step s
 When a step is done, tick it and append what actually happened, dated, with the names a reader needs
 to find it. When it landed only in part, say **Not done:** and why.
 
-## Status follows the PR
+## Statuses and PRs
 
-The status names are the ones in `project-structure`.
-
-- Task starts as **Ready**; **In Progress** when the work begins.
-- **In Review** as soon as its PR is open. Create the PR's row in the project's PRs database (no
-  GitHub sync does it) and link it to **every task the PR relates to**.
-- **In Test** when its PR is merged. For a task that spans two repos, only when both PRs are merged.
-- **The PR row's icon follows the PR's state on GitHub**, set with `notion-update-page`
-  (`update_properties`, `icon` only): `icons/git_green` open, `icons/git_gray` draft,
-  `icons/git_red` closed without merging, `icons/git_purple` merged.
-- **Done** is the user's, after checking it. **Never set Done yourself.**
-- The PR description carries the task id and its Notion link. With no task, it says it has none.
-- Leave tasks in **Done** alone: they are history and may be stale.
+Once a task is being worked on, its status, its PR rows and their icons follow the `task-workflow`
+skill.
 
 ## House rules
 

@@ -24,6 +24,11 @@ Plugins:
     nuevo llamado X").
   - `plan-writer`: escribe los planes (milestones, epics, tareas y sus pasos) con esa
     estructura.
+  - `task-workflow`: mueve las tareas mientras se trabaja (In Progress al empezar, In Review
+    al abrir la PR, In Test al fusionarla; Done solo si dices que sí) y crea la fila de cada
+    PR con el icono de git de su color (verde abierta, morado fusionada, rojo cerrada sin
+    fusionar). Un hook se lo recuerda al agente al crear la rama y al abrir, fusionar o
+    cerrar una PR.
   - Lo propio de cada proyecto (prefijo de tareas, ids de sus bases, repos, idioma) va en
     `.plan-writer.md` en la raíz de su repo. Si no existe, la skill lo prepara contigo.
 - `caveman`: modo caveman (respuestas cortas, sin relleno) activo al arrancar, en los
