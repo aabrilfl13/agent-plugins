@@ -1,58 +1,58 @@
 # agent-plugins
 
-Marketplace privado de plugins compartidos para todos los proyectos.
-Funciona en **Claude Code** y en **OpenAI Codex** con los mismos archivos.
+Private marketplace of plugins shared by all projects.
+It works in **Claude Code** and in **OpenAI Codex** with the same files.
 
-## Estructura
+## Layout
 
 ```
-.claude-plugin/marketplace.json    # lista de plugins para Claude Code
-.agents/plugins/marketplace.json   # lista de plugins para Codex
+.claude-plugin/marketplace.json    # plugin list for Claude Code
+.agents/plugins/marketplace.json   # plugin list for Codex
 plugins/<plugin>/
-  .claude-plugin/plugin.json       # ficha del plugin para Claude Code
-  .codex-plugin/plugin.json        # ficha del plugin para Codex
-  skills/<skill>/SKILL.md          # skills (las leen los dos)
-  hooks/hooks.json                 # hooks (opcional, mismo formato en los dos)
+  .claude-plugin/plugin.json       # plugin manifest for Claude Code
+  .codex-plugin/plugin.json        # plugin manifest for Codex
+  skills/<skill>/SKILL.md          # skills (both read them)
+  hooks/hooks.json                 # hooks (optional, same format in both)
 ```
 
 Plugins:
 
-- `project-management`: gestión de proyectos en Notion.
-  - `project-structure`: la estructura común de todos los proyectos (Proyecto > Milestone >
-    Epic > Tarea > Subtarea, Sprints y PRs): bases, propiedades, opciones y qué lleva cada
-    página nueva. También crea un proyecto nuevo con esa estructura ("crea un proyecto
-    nuevo llamado X").
-  - `plan-writer`: escribe los planes (milestones, epics, tareas y sus pasos) con esa
-    estructura.
-  - `task-workflow`: mueve las tareas mientras se trabaja (In Progress al empezar, In Review
-    al abrir la PR, In Test al fusionarla; Done solo si dices que sí) y crea la fila de cada
-    PR con el icono de git de su color (verde abierta, morado fusionada, rojo cerrada sin
-    fusionar). Un hook se lo recuerda al agente al crear la rama y al abrir, fusionar o
-    cerrar una PR.
-  - Lo propio de cada proyecto (prefijo de tareas, ids de sus bases, repos, idioma) va en
-    `.plan-writer.md` en la raíz de su repo. Si no existe, la skill lo prepara contigo.
-- `caveman`: modo caveman (respuestas cortas, sin relleno) activo al arrancar, en los
-  subagentes y con un recordatorio en cada mensaje; y las
-  skills `caveman`, `ultracave`, `megacave`, `caveman-commit` y `caveman-review`.
-  Recortado de [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman)
-  (Apache-2.0): sin estadísticas, cloud ni statusline.
-- `ponytail`: modo ponytail (el cambio más pequeño que resuelve la tarea entera) activo
-  al arrancar, en los subagentes y con un recordatorio en cada mensaje; y las skills
-  `ponytail`, `ponytail-review`, `ponytail-audit` y `ponytail-debt`. Recortado de
-  [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (MIT): sin
-  benchmark, statusline, tablero ni mapa del código.
+- `project-management`: project management in Notion.
+  - `project-structure`: the structure every project shares (Project > Milestone > Epic >
+    Task > Sub-task, plus Sprints and PRs): databases, properties, options and what each new
+    page gets. It also creates a new project with that structure ("create a new project
+    called X").
+  - `plan-writer`: writes plans (milestones, epics, tasks and their steps) in that
+    structure.
+  - `task-workflow`: moves tasks as the work goes (In Progress when it starts, In Review
+    when the PR opens, In Test when it is merged; Done only if you say yes) and creates each
+    PR's row with a git icon in its colour (green open, purple merged, red closed without
+    merging). A hook reminds the agent when it creates a branch or opens, merges or closes
+    a PR.
+  - What belongs to one project (task prefix, database ids, repos, language) goes in
+    `.plan-writer.md` at the root of its repo. If it is missing, the skill drafts it with you.
+- `caveman`: caveman mode (short replies, no filler) on at session start, in subagents and
+  as a reminder on every message; plus the skills `caveman`, `ultracave`, `megacave`,
+  `caveman-commit` and `caveman-review`. Trimmed from
+  [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (Apache-2.0): no stats,
+  cloud or statusline.
+- `ponytail`: ponytail mode (the smallest change that solves the whole task) on at session
+  start, in subagents and as a reminder on every message; plus the skills `ponytail`,
+  `ponytail-review`, `ponytail-audit` and `ponytail-debt`. Trimmed from
+  [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (MIT): no benchmark,
+  statusline, dashboard or code map.
 
-## Instalar
+## Install
 
-**Claude Code** (en el ordenador):
+**Claude Code** (on your computer):
 
 ```
 /plugin marketplace add aabrilfl13/agent-plugins
 /plugin install project-management@agent-plugins
 ```
 
-**Claude Code en la nube / móvil**: cada sesión arranca limpia. Añade esto al
-`.claude/settings.json` del repo del proyecto y se instala solo:
+**Claude Code in the cloud / on mobile**: every session starts clean. Add this to the
+project repo's `.claude/settings.json` and it installs itself:
 
 ```json
 {
@@ -70,41 +70,40 @@ codex plugin marketplace add aabrilfl13/agent-plugins
 codex plugin add project-management@agent-plugins
 ```
 
-Si el plugin trae hooks, en Codex abre `/hooks` y márcalos como de confianza.
+If the plugin has hooks, open `/hooks` in Codex and mark them as trusted.
 
-Como el repo es privado, el ordenador necesita acceso a GitHub (`gh auth login`
-o clave SSH).
+The repo is private, so the computer needs GitHub access (`gh auth login` or an SSH key).
 
-## Actualizar
+## Update
 
 - Claude Code: `/plugin marketplace update agent-plugins`
 - Codex: `codex plugin marketplace upgrade agent-plugins`
 
-## Añadir algo
+## Add something
 
-- **Skill nueva**: `plugins/<plugin>/skills/<nombre>/SKILL.md`:
+- **New skill**: `plugins/<plugin>/skills/<name>/SKILL.md`:
 
   ```markdown
   ---
-  name: nombre
-  description: Qué hace y cuándo usarla (el agente decide por esta línea).
+  name: name
+  description: What it does and when to use it (the agent decides from this line).
   ---
 
-  Instrucciones...
+  Instructions...
   ```
 
-- **Hook**: `plugins/<plugin>/hooks/hooks.json`. En Codex declara además
-  `"hooks": "./hooks/hooks.json"` en `.codex-plugin/plugin.json`.
-- **Plugin nuevo**: copia `plugins/project-management`, cámbiale el nombre y añádelo a los
-  dos `marketplace.json`.
-- Sube `version` en los dos `plugin.json` en cada cambio, para que las
-  instalaciones detecten la actualización.
+- **Hook**: `plugins/<plugin>/hooks/hooks.json`. For Codex, also declare
+  `"hooks": "./hooks/hooks.json"` in `.codex-plugin/plugin.json`.
+- **New plugin**: copy `plugins/project-management`, rename it and add it to both
+  `marketplace.json` files.
+- Bump `version` in both `plugin.json` files on every change, so installs pick up the
+  update.
 
-Comprobar antes de subir: `claude plugin validate .`
+Check before pushing: `claude plugin validate .`
 
-## Actualizaciones de caveman y ponytail
+## caveman and ponytail updates
 
-`.github/workflows/sync-upstream.yml` copia cada mes (día 1) las skills y licencias que
-usamos de `JuliusBrussee/caveman` y `DietrichGebert/ponytail` y, si han cambiado, abre un
-PR. Revísalo antes de fusionarlo. Se puede lanzar a mano en GitHub → Actions → "Sync
-upstream skills" → Run workflow. Los hooks son nuestros y no se tocan.
+`.github/workflows/sync-upstream.yml` copies, every month (on the 1st), the skills and
+licences we use from `JuliusBrussee/caveman` and `DietrichGebert/ponytail` and, if they
+changed, opens a PR. Review it before merging. It can be run by hand in GitHub → Actions →
+"Sync upstream skills" → Run workflow. The hooks are ours and are not touched.
