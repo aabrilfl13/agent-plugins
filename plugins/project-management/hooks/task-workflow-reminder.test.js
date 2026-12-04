@@ -15,6 +15,7 @@ assert.strictEqual(bash('gh pr close 5'), 'close');
 assert.strictEqual(bash('gh api -X PATCH repos/o/r/pulls/5 -f state=closed'), 'close');
 assert.strictEqual(bash('gh api -X PATCH repos/o/r/pulls/5 -F body=@b.md'), null);
 assert.strictEqual(bash('git status'), null);
+assert.strictEqual(eventFor('PowerShell', { command: 'gh pr create --title t --body b' }), 'open');
 assert.strictEqual(eventFor('mcp__github__create_pull_request', {}), 'open');
 assert.strictEqual(eventFor('mcp__github__merge_pull_request', {}), 'merge');
 assert.strictEqual(eventFor('mcp__github__update_pull_request', { state: 'closed' }), 'close');
