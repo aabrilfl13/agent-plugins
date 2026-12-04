@@ -1,6 +1,8 @@
 // PostToolUse hook: after a command that creates a task branch or opens, merges or closes a pull
 // request, remind the agent to update Notion as the task-workflow skill says. It only adds context;
-// it never blocks and never writes anything itself.
+// it never blocks and never writes anything itself. Works in Claude Code (tool `Bash`, input
+// `command`) and in Codex, whose shell tool and input field vary by version (`shell`,
+// `shell_command`, `exec_command`; `command` as a string or an argv array, or `cmd`).
 const EVENTS = {
   branch: 'A branch was created. If it is for a Notion task, move the task to In Progress',
   open: 'A pull request was opened. If it carries Notion tasks, move them to In Review and create ' +
@@ -10,19 +12,28 @@ const EVENTS = {
   close: 'A pull request was closed without merging. Set its PR row icon to icons/git_red',
 };
 
+function commandText(input) {
+  const c = input.command !== undefined ? input.command : input.cmd;
+  if (Array.isArray(c)) return c.join(' ');
+  return typeof c === 'string' ? c : null;
+}
+
 function eventFor(toolName, input) {
   input = input || {};
-  if (toolName === 'Bash') {
-    const c = String(input.command || '');
+  toolName = String(toolName || '');
+  if (/pull_request/.test(toolName)) {
+    if (/merge_pull_request/.test(toolName)) return 'merge';
+    if (/create_pull_request/.test(toolName)) return 'open';
+    if (/update_pull_request/.test(toolName) && input.state === 'closed') return 'close';
+    return null;
+  }
+  const c = commandText(input);
+  if (c !== null) {
     if (/\bgh\s+pr\s+merge\b|\bgh\s+api\b.*\/pulls\/\d+\/merge\b/.test(c)) return 'merge';
     if (/\bgh\s+pr\s+close\b|\bgh\s+api\b.*\/pulls\/\d+\b.*state=closed/.test(c)) return 'close';
     if (/\bgh\s+pr\s+create\b|\bgh\s+api\b.*\/pulls\b.*\bhead=/.test(c)) return 'open';
     if (/\bgit\s+(checkout\s+-[bB]|switch\s+(-[cC]|--create|--force-create))\s/.test(c)) return 'branch';
-    return null;
   }
-  if (/merge_pull_request/.test(toolName)) return 'merge';
-  if (/create_pull_request/.test(toolName)) return 'open';
-  if (/update_pull_request/.test(toolName) && input.state === 'closed') return 'close';
   return null;
 }
 

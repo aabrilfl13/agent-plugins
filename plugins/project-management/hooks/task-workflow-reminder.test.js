@@ -19,4 +19,12 @@ assert.strictEqual(eventFor('mcp__github__create_pull_request', {}), 'open');
 assert.strictEqual(eventFor('mcp__github__merge_pull_request', {}), 'merge');
 assert.strictEqual(eventFor('mcp__github__update_pull_request', { state: 'closed' }), 'close');
 assert.strictEqual(eventFor('mcp__github__update_pull_request', { title: 'x' }), null);
+// Codex: other shell tool names, argv arrays and `cmd`.
+assert.strictEqual(eventFor('shell', { command: ['bash', '-lc', 'gh pr create --fill'] }), 'open');
+assert.strictEqual(eventFor('shell_command', { command: 'gh pr merge 5' }), 'merge');
+assert.strictEqual(eventFor('exec_command', { cmd: 'git switch -c app/ABC-3/x' }), 'branch');
+assert.strictEqual(eventFor('exec_command', { cmd: 'ls -la' }), null);
+assert.strictEqual(eventFor('github.create_pull_request', {}), 'open');
+assert.strictEqual(eventFor('apply_patch', { input: 'gh pr create' }), null);
+assert.strictEqual(eventFor(undefined, undefined), null);
 console.log('ok');
