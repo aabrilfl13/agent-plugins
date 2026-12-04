@@ -17,10 +17,15 @@ plugins/<plugin>/
 
 Plugins:
 
-- `project-management`: gestión de proyectos (planes y tareas en Notion).
-  - `plan-writer`: planes y tareas en Notion (Milestone > Epic > Task). Los datos de
-    cada proyecto (prefijo de tareas, bases de Notion) van en `.plan-writer.md`
-    en la raíz del repo del proyecto. Si no existe, la skill lo prepara contigo.
+- `project-management`: gestión de proyectos en Notion.
+  - `project-structure`: la estructura común de todos los proyectos (Proyecto > Milestone >
+    Epic > Tarea > Subtarea, Sprints y PRs): bases, propiedades, opciones y qué lleva cada
+    página nueva. También crea un proyecto nuevo con esa estructura ("crea un proyecto
+    nuevo llamado Patata").
+  - `plan-writer`: escribe los planes (milestones, epics, tareas y sus pasos) con esa
+    estructura.
+  - Lo propio de cada proyecto (prefijo de tareas, ids de sus bases, repos, idioma) va en
+    `.plan-writer.md` en la raíz de su repo. Si no existe, la skill lo prepara contigo.
 - `caveman`: modo caveman (respuestas cortas, sin relleno) activo al arrancar, en los
   subagentes y con un recordatorio en cada mensaje; y las
   skills `caveman`, `ultracave`, `megacave`, `caveman-commit` y `caveman-review`.
