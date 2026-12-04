@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash|shell|shell_command|local_shell|exec_command|.*pull_request.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/task-workflow-reminder.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

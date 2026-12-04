@@ -78,6 +78,7 @@ set with page URLs; the other side of a two-way relation fills itself in.
 - `Repo` (select: the project's repos)
 - `URL` (url; set as `userDefined:URL`)
 - `Tasks` (relation, the other side of the task's `PRs`)
+- Its icon is a git icon coloured by the PR's state (`task-workflow` says which).
 
 ## What a new page gets
 
@@ -116,4 +117,5 @@ properties above, and its `.plan-writer.md`.
 ## The rule that comes first: show, then ask
 
 Notion is the team's tracker. Before creating or changing anything there, show the user what will
-change and wait for a yes.
+change and wait for a yes. The only exception is the status and PR updates of the `task-workflow`
+skill, which follow a flow the user already agreed to.
