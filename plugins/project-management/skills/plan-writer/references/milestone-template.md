@@ -4,7 +4,8 @@ Copy what is below the line into the body of the milestone page, drop the sectio
 to say, and keep the order. Text in `<angle brackets>` is to be replaced; the italic notes are
 guidance and must not survive into the real page. Properties (name, status, delivery date) and the
 emoji icon are set on the page, not in the body. A milestone stays short: the design and its options
-live in its epics, and the steps in their tasks.
+live in its epics, and the steps in their tasks. In GitHub the body is the milestone's description,
+and it has no icon.
 
 Name it for what is true once it is delivered, as a user would say it: "Customers can pay by card",
 not "Payments work".

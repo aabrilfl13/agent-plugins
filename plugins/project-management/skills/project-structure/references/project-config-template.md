@@ -9,13 +9,18 @@ not need.
 
 # Project config: <Name>
 
-Read by the `project-structure` and `plan-writer` skills of the `project-management` plugin
+Read by the `project-structure`, `plan-writer` and `task-workflow` skills of the `project-management` plugin
 (marketplace `aabrilfl13/agent-plugins`). The structure is the standard one in `project-structure`;
-this file has only what is <Name>'s own. Ids read from Notion on <YYYY-MM-DD>. <The same file is in
+this file has only what is <Name>'s own. Ids read from <Notion | GitHub> on <YYYY-MM-DD>. <The same file is in
 <repos>: a change goes to all of them.>
 
+- **Tracker:** <Notion | GitHub> *(Notion when missing)*
 - **Task id prefix:** `<P>` (`<P>-NN`)
-- **Project page:** <Notion URL>
+- **Project page:** <Notion URL> *(Notion only)*
+- **Issues repo:** `<owner>/<repo>` *(GitHub only)*
+- **GitHub Project:** https://github.com/orgs/<org>/projects/<n> *(GitHub only)*
+- **Status options:** Ready, In progress, In Review, In Test, Done *(GitHub only: the exact names
+  of the Project's `Status` field)*
 - **Repos** (options of `Repos` and `Repo`): <repo>, <repo>
 - **Plans are written in:** <English | Spanish>
 - **Docs of what is built:** <path in the repo, e.g. `docs/reference/`, or "none">
@@ -23,6 +28,8 @@ this file has only what is <Name>'s own. Ids read from Notion on <YYYY-MM-DD>. <
 - **Sprints:** <e.g. one week, Wednesday to Tuesday | not used>
 
 ## Data sources
+
+*(Notion only.)*
 
 | What | Data source |
 | --- | --- |

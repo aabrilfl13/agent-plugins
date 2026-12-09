@@ -3,7 +3,8 @@
 Copy what is below the line into the body of the epic page, drop the sections that have nothing to
 say, and keep the order. Text in `<angle brackets>` is to be replaced; the italic notes are guidance
 and must not survive into the real page. Properties (name, milestone, status, repos) are set
-on the page, not in the body.
+on the page, not in the body. In GitHub the body is the epic issue's body, and its tasks are its
+sub-issues.
 
 ---
 

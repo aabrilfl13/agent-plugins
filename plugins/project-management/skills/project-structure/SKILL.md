@@ -1,14 +1,21 @@
 ---
 name: project-structure
-description: The Notion structure every project shares — Project > Milestone > Epic > Task > Sub-task, plus Sprints and PRs — with each level's meaning, database, properties, options and relations, what a new page gets, and how to find a project's databases without exploring Notion. Also creates a new project in Notion with that structure. Use it when the user asks to create, set up or start a new project in Notion ("crea un proyecto nuevo llamado X en Notion"), and load it before creating or changing any milestone, epic, task, sub-task, sprint or PR row of any project (the plan-writer skill loads it).
+description: The structure every project shares — Project > Milestone > Epic > Task > Sub-task, plus Sprints and PRs — in Notion (databases, properties, options, relations) or in GitHub (milestones, issues, sub-issues, labels and a GitHub Project's Status), with what a new item gets and how to find a project's tracker without exploring it. Also creates a new project with that structure. Use it when the user asks to create, set up or start a new project ("crea un proyecto nuevo llamado X"), and load it before creating or changing any milestone, epic, task, sub-task, sprint or PR of any project, in Notion or GitHub (the plan-writer and task-workflow skills load it).
 ---
 
-# The project structure in Notion
+# The project structure
 
-Every project has the same shape in Notion, and this skill is that shape. Work from it: do not fetch
+Every project has the same shape, and this skill is that shape. Work from it: do not fetch
 databases or open other milestones, epics or tasks to learn the structure. What belongs to one
 project only (its prefix, its database ids, its repos, where it differs from this) is in
 **`.plan-writer.md`** at the root of its repo.
+
+## Notion or GitHub
+
+The project's tracker is the `Tracker` line of `.plan-writer.md`: **Notion** (the default, when the
+line is missing) or **GitHub**. The levels below are the same in both. For a GitHub project, read
+**`references/github.md`** for where each level lives and how to write it, and skip the Notion
+databases and properties below. A project has one tracker: never write the plan in both.
 
 `<P>` below is the project's task id prefix (2 to 10 capital letters). `<Name>` is the project's name.
 
@@ -112,10 +119,11 @@ parent's URL.
 
 When the user asks for a new project ("create a new project called X"), follow
 `references/new-project.md`: one confirmation, then the project page, its five databases with the
-properties above, and its `.plan-writer.md`.
+properties above, and its `.plan-writer.md`. When the user wants it in GitHub, follow the last
+section of `references/github.md` instead.
 
 ## The rule that comes first: show, then ask
 
-Notion is the team's tracker. Before creating or changing anything there, show the user what will
+The tracker (Notion or GitHub) is the team's. Before creating or changing anything there, show the user what will
 change and wait for a yes. The only exception is the status and PR updates of the `task-workflow`
 skill, which follow a flow the user already agreed to.
