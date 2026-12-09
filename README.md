@@ -17,7 +17,9 @@ plugins/<plugin>/
 
 Plugins:
 
-- `project-management`: project management in Notion.
+- `project-management`: project management in Notion or in GitHub (issues, sub-issues,
+  milestones and a GitHub Project). The project's `.plan-writer.md` picks one with its
+  `Tracker` line (Notion by default).
   - `project-structure`: the structure every project shares (Project > Milestone > Epic >
     Task > Sub-task, plus Sprints and PRs): databases, properties, options and what each new
     page gets. It also creates a new project with that structure ("create a new project
@@ -29,7 +31,10 @@ Plugins:
     PR's row with a git icon in its colour (green open, purple merged, red closed without
     merging). A hook reminds the agent when it creates a branch or opens, merges or closes
     a PR.
-  - What belongs to one project (task prefix, database ids, repos, language) goes in
+  - In GitHub, changing a GitHub Project's fields needs `gh` with the `project` scope
+    (`gh auth refresh -s project`). Claude Code cloud sessions cannot reach Projects: there
+    the skills write the issues and tell you which status to set.
+  - What belongs to one project (tracker, task prefix, database ids, repos, language) goes in
     `.plan-writer.md` at the root of its repo. If it is missing, the skill drafts it with you.
 - `caveman`: caveman mode (short replies, no filler) on at session start, in subagents and
   as a reminder on every message; plus the skills `caveman`, `ultracave`, `megacave`,

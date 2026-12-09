@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "project-management",
-      "description": "Project management in Notion: the shared project structure, new projects, plans and tasks.",
+      "description": "Project management in Notion or GitHub Projects: the shared project structure, new projects, plans and tasks.",
       "source": "./plugins/project-management",
       "category": "productivity"
     },
