@@ -1,13 +1,16 @@
 ---
 name: plan-writer
-description: Write and update a project's plans in Notion — milestones, epics, tasks, sub-tasks and their checklists of steps — with the project's task id prefix (`<P>-NN`), the PR links and the status rules. It loads the project-structure skill for the shared Notion structure and the repo's `.plan-writer.md` for the project's own ids, so nothing has to be looked up in Notion first. Use this skill whenever the user asks to plan a piece of work, write or restructure a plan, open a new milestone or epic, add or split a task, mark a step done, or record a decision — even when they only say "plan this", "add this to the plan", "write it down" or "create a milestone, epics and tasks for X", without naming any format.
+description: Write and update a project's plans in its tracker, Notion or GitHub (issues, sub-issues, milestones and a GitHub Project) — milestones, epics, tasks, sub-tasks and their checklists of steps — with the project's task id prefix (`<P>-NN`), the PR links and the status rules. It loads the project-structure skill for the shared structure and the repo's `.plan-writer.md` for the project's own ids, so nothing has to be looked up in Notion first. Use this skill whenever the user asks to plan a piece of work, write or restructure a plan, open a new milestone or epic, add or split a task, mark a step done, or record a decision — even when they only say "plan this", "add this to the plan", "write it down" or "create a milestone, epics and tasks for X", without naming any format.
 ---
 
-# Writing plans in Notion
+# Writing plans in the tracker
 
-Plans and tasks live in **Notion**, not in the repo. This skill reads and writes Notion with the
-Notion MCP tools (`notion-search`, `notion-fetch`, `notion-create-pages`, `notion-update-page`,
-`notion-query-data-sources`). It never creates a plan page in the repo.
+Plans and tasks live in the project's **tracker**, not in repo files: **Notion** (the default) or
+**GitHub** when `.plan-writer.md` says `Tracker: GitHub`. In Notion this skill uses the Notion MCP
+tools (`notion-search`, `notion-fetch`, `notion-create-pages`, `notion-update-page`,
+`notion-query-data-sources`). In GitHub it uses `gh` as `project-structure/references/github.md`
+says: a milestone is a repo milestone, an epic and a task are issues, a page body is an issue body.
+It never creates a plan page in the repo.
 
 A plan is read by the user, who may not be a programmer and decides what gets built next, and by
 whoever picks the task up. Say plainly where the work stands, and explain **why** each choice was
@@ -35,17 +38,18 @@ the repos property and open a branch in each repo with the same task id.
 
 ## The rule that comes first: show, then ask
 
-**Notion is the tracker, and writing in it is visible to the team.** Before creating or changing
+**The tracker is visible to the team, and so is every write in it.** Before creating or changing
 anything there, show the user exactly what will change (the page, the properties, the text) and wait
-for a yes. This holds for every write: a new task, a rewritten body, a new property. Do not edit
-Notion without that yes. The only exception is the status and PR updates of `task-workflow`, which
+for a yes. This holds for every write: a new task, a rewritten body, a new property or label. Do not
+edit the tracker without that yes. The only exception is the status and PR updates of `task-workflow`, which
 follow a flow the user already agreed to.
 
 ## Before writing anything
 
-1. **Find the task first.** Search Notion for it. If there is none, ask once: "There is no task for
+1. **Find the task first.** Search the tracker for it (in GitHub, the repo's issues by `<P>-NN` or
+   words of the title). If there is none, ask once: "There is no task for
    this. Do you want me to write a plan and create the tasks?" If the answer is no, the user works
-   step by step with no task, and nothing is written in Notion.
+   step by step with no task, and nothing is written in the tracker.
 2. **Read the parent.** Open the milestone or epic the new page goes under, for what it already
    decided, so the new page does not contradict it. Do not open other pages to copy the format: it is
    in `references/`.
@@ -58,10 +62,12 @@ follow a flow the user already agreed to.
 ## Creating a milestone, an epic, a task
 
 Use `references/milestone-template.md`, `references/epic-template.md` and
-`references/task-template.md` for the body. Create pages with `notion-create-pages` using the
-project's data source id as parent, and set what `project-structure` lists under "What a new page
-gets". Create a milestone, then its epics, then their tasks, so each one can point at its parent's
-URL.
+`references/task-template.md` for the body. In Notion, create pages with `notion-create-pages` using
+the project's data source id as parent, and set what `project-structure` lists under "What a new page
+gets". In GitHub, create the milestone, issues, labels, sub-issue links and dependencies as
+`references/github.md` says, then add each issue to the Project in `Ready` (or tell the user, when
+the Project cannot be reached). Create a milestone, then its epics, then their tasks, so each one can
+point at its parent.
 
 - **Milestone body:** what is delivered and why, the date it was created and the delivery date, the
   decisions taken (dated, with who took them) and, for a long one, its phases. The design lives in
@@ -102,5 +108,5 @@ skill.
 
 ## Finishing
 
-Stop and tell the user, in a few lines: what you created or changed in Notion (with links), what you
+Stop and tell the user, in a few lines: what you created or changed in the tracker (with links), what you
 checked, and what you did not. Do not start building what you just planned unless they ask.

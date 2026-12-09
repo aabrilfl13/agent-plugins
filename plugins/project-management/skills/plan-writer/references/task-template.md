@@ -4,6 +4,8 @@ Copy what is below the line into the body of the task page. A task stays short: 
 and risks live in the epic, so they are in one place and the reader is not told the same thing
 twice. Properties (name, status, priority, type, repos, project, epic) are
 set on the page, not in the body. One task is one branch (`<repo>/<task id>/<short-name>`) and one PR.
+In GitHub the body is the task issue's body; properties are its labels, milestone, parent and the
+Project's fields, and the steps stay checkboxes.
 
 ---
 
